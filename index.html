@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>ReceiptToMeal - Home</title>
+<style>
+        .sticker-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: #f1f5f9; /* Light gray background */
+        }
+        .sticker-circle {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: #e2e8f0; /* Light gray circular background */
+            border: 2px dotted #000; /* Thin dotted black border */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+        }
+        .sticker-img {
+            width: 80%;
+            height: 80%;
+            object-fit: contain;
+            filter: 
+                drop-shadow(0 4px 0px rgba(0,0,0,0.8)) /* Solid dark drop-shadow */
+                drop-shadow(0 0 0 6px white) /* Thick solid white outline */
+                drop-shadow(0 0 0 6px white); /* Extra white for thickness */
+        }
+        .sticker-ribbon {
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ec5b13; /* Primary color */
+            color: white;
+            padding: 6px 20px;
+            border-radius: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 10px;
+            white-space: nowrap;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+            z-index: 20;
+        }
+        .sticker-ribbon::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.1) 100%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-6 lg:px-20 py-4">
+<div class="max-w-[1440px] mx-auto flex items-center justify-between whitespace-nowrap">
+<div class="flex items-center gap-10">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1">receipt_long</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-xl font-black leading-tight tracking-tight">ReceiptToMeal</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="#">Home</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Pantry</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Recipes</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex relative items-center">
+<span class="material-symbols-outlined absolute left-3 text-slate-400 text-lg">search</span>
+<input class="w-64 pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary focus:border-transparent outline-none text-sm transition-all" placeholder="Find a recipe..." type="text"/>
+</div>
+<button class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full border-2 border-primary p-0.5 overflow-hidden">
+<img class="w-full h-full rounded-full object-cover" data-alt="User profile avatar close up" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCDbGLykjzx3kby99YbdVEaXi-yNsI8drLR5xE1qGy4QvellssF21Z8zed8Uyvyn-o5ABI-nuIS0ot5AqCcPjIeOOkq4gDLs1mnmyJC5XILWwa0b0Hwe7y1sJF4-cqnoJcq1DuxACo_-JwoloTT1oqhe6YJTiZKB5jNH8VipBdZxcYAQRtedC1EUATtpCauZAAIvsiIodhG9S3oQxNDtTV5_8KDvq3unnf24FVmC8ujEFuKyM91r6JfYpRaqvOSN49NHRUO8YZw2Ro"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto w-full px-6 lg:px-20 py-8">
+<!-- Hero Section -->
+<section class="mb-12">
+<div class="relative overflow-hidden rounded-3xl bg-slate-900 aspect-[21/9] flex items-center">
+<div class="absolute inset-0 z-0 opacity-60">
+<img class="w-full h-full object-cover" data-alt="Vibrant flat illustration of a kitchen with fresh vegetables and fruits on a wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZH0sJzjwA0ZxQ9_eMP5jBGe8o1lDZE2PpUT0boF_1OZs9ppVx7Q4Ed7V5xSHbF-ZSyI5SqKtq4KfjxazpJomjqCQY2zebFSgzXdoG68bNEAYPOsKQvMQfoFJAMXUrNgZLvmunBY-iveJLtUYu1H8XOYb3CDsmopI2ZeE1xUnJE-Pl_0GZmwecgomCp_qjuk0B5720oDtDPu1nzhq9ce7dHiIToUqdsp64U7Erua6B99gEgRWGDuzc3rL1Zz1KQVisr4w4yjPFBi_V"/>
+<div class="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-12 max-w-2xl">
+<span class="inline-block px-3 py-1 bg-primary text-white text-xs font-bold rounded-full mb-4 uppercase tracking-widest">AI Powered</span>
+<h1 class="text-white text-5xl font-black leading-tight tracking-tight mb-6">
+                                Turn Your Receipts into <span class="text-primary italic">Gourmet Meals</span>
+</h1>
+<p class="text-slate-200 text-lg mb-8 leading-relaxed">
+                                Scan your grocery receipts to instantly update your pantry and get AI-powered recipe recommendations based on what you just bought.
+                            </p>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 bg-primary hover:bg-primary/90 text-white font-bold py-4 px-8 rounded-xl transition-transform active:scale-95">
+<span class="material-symbols-outlined">center_focus_weak</span>
+<span>Scan Receipt</span>
+</button>
+<button class="flex items-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md text-white font-bold py-4 px-8 rounded-xl transition-colors">
+<span>Browse Recipes</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Scans Section -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-2xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">history</span>
+                            Recent Scans
+                        </h2>
+<a class="text-primary font-bold text-sm hover:underline" href="#">View all history</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Scan Card 1 -->
+<div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-xl transition-all">
+<div class="h-32 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Vibrant illustration of a grocery store facade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMrFkwev_zJJI0u7P4VmwThsD2LYfkBpdySd42BL2bBnZDb-6P6vLSmXEFAu1eAX8opYxTc_1tmCzmsy_1XE2fvFdjbATqfA2SA7As2efPZo-BhXrmcd_lWhF2m6UbSF2eFrCfCIgQ3zou3xfEtrrIA2DAst_r8CnummncAaRGzbDcRXBcXiBplMLIUlcLHzISY_cX4ewOrlCRr0X7YccH_13QDH5gIfqbA0kPrS0HQjjaa-xqcVSh-akfjT2PgdV4rJFHh0s_jfsx"/>
+<div class="absolute top-3 right-3 bg-green-500 text-white text-[10px] font-bold px-2 py-1 rounded-full">PROCESSED</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 mb-1">Whole Foods Market</h3>
+<p class="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1 mb-3">
+<span class="material-symbols-outlined text-xs">shopping_basket</span> 12 items • 2 mins ago
+                                </p>
+<div class="flex items-center justify-between pt-3 border-t border-slate-50 dark:border-slate-800">
+<span class="text-[10px] font-bold text-primary uppercase">Pantry Updated</span>
+<button class="material-symbols-outlined text-slate-400 hover:text-primary text-xl">arrow_forward_ios</button>
+</div>
+</div>
+</div>
+<!-- Scan Card 2 -->
+<div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-xl transition-all">
+<div class="h-32 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Illustration of a neighborhood marketplace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD15HQmmLdeVzqvg6EXydlZU8gQF-hBVTUP2po1DABUUHMEhoOGRuYYNGnJwnRqt-8iBOfKDGSEtl6CjLCStED9gfAlHN5mutmCxq0RD5D0LuRZ789e5lIV9K1JWELVFVuKQX-tD8twvPX1bg7__CqfJhUSH0VbVz-uBQo2PEFBF4vIFzMXRJt3Qm9TKWpqXUy_LEYN0HyV4WuPuu3BiVQ1fDyHUZFQYmNiPourpCCfQKMh1Nh9BIkqaThv_QoczPgDzyrIUieRJQBz"/>
+<div class="absolute top-3 right-3 bg-amber-500 text-white text-[10px] font-bold px-2 py-1 rounded-full">REVIEWING</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 mb-1">Trader Joe's</h3>
+<p class="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1 mb-3">
+<span class="material-symbols-outlined text-xs">shopping_basket</span> 8 items • Yesterday
+                                </p>
+<div class="flex items-center justify-between pt-3 border-t border-slate-50 dark:border-slate-800">
+<span class="text-[10px] font-bold text-amber-500 uppercase">Verification needed</span>
+<button class="material-symbols-outlined text-slate-400 hover:text-primary text-xl">arrow_forward_ios</button>
+</div>
+</div>
+</div>
+<!-- Scan Card 3 -->
+<div class="group bg-white dark:bg-slate-900 rounded-2xl overflow-hidden border border-slate-100 dark:border-slate-800 hover:shadow-xl transition-all">
+<div class="h-32 overflow-hidden relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Illustration of a fresh produce market" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbFspVe3zYBWHPdZb0dV87tf53VNXK9PavYI06lvEPy_5l6mWQmoze4Ydao1Cd-MVGG08nJd_LlW8Lmj9gy3cXbLM0pzLIlSXn1NYPSHU_IW5uX_02raiNB6mEIS_Hgm0k82kk9tpeuOmM3mCOsk-m6I0aSZhCKGbHRMvS1qphUh43n6WoRVrpPKASQhZ_fFBD6P9hU5GFRBfcCX88OWxVRK5DfHCA3flsuBpen9gn5-dZDcNmJBFCNx_dodPlQWcHodSUoHXHyA0f"/>
+<div class="absolute top-3 right-3 bg-slate-500 text-white text-[10px] font-bold px-2 py-1 rounded-full">ARCHIVED</div>
+</div>
+<div class="p-4">
+<h3 class="font-bold text-slate-900 dark:text-slate-100 mb-1">Safeway</h3>
+<p class="text-slate-500 dark:text-slate-400 text-xs flex items-center gap-1 mb-3">
+<span class="material-symbols-outlined text-xs">shopping_basket</span> 15 items • 3 days ago
+                                </p>
+<div class="flex items-center justify-between pt-3 border-t border-slate-50 dark:border-slate-800">
+<span class="text-[10px] font-bold text-slate-500 uppercase">Saved to logs</span>
+<button class="material-symbols-outlined text-slate-400 hover:text-primary text-xl">arrow_forward_ios</button>
+</div>
+</div>
+</div>
+<!-- Add New Scan Card -->
+<div class="group border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col items-center justify-center p-6 hover:border-primary/50 transition-all cursor-pointer bg-slate-50/50 dark:bg-slate-900/30">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-2xl">add_a_photo</span>
+</div>
+<p class="font-bold text-slate-700 dark:text-slate-300 text-sm">Upload New Receipt</p>
+<p class="text-slate-500 dark:text-slate-500 text-xs mt-1">PNG, JPG or PDF</p>
+</div>
+</div>
+</section>
+<!-- Daily Inspiration Section -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="text-2xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+                                Daily Meal Inspiration
+                            </h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Based on ingredients you have in your pantry right now.</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 rounded-full border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Recipe Card 1 -->
+<div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col">
+<div class="sticker-container">
+<div class="sticker-circle">
+<img class="sticker-img" data-alt="Illustration of a colorful salad bowl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7sfqX1Y-XMImhLpvW0xyJUhTXvcY6pXFnTOMKdJkY1bazqeQTlaIHPfrsNrTvDhW0Rx6FTh4lnW4oN1aTL9KkR7XXAE4aejgn_mqAySMtWyTIRY43Pefw13r1grYAc3DNW6Ghni4Dg0hLEjQTDV0rQnmnlGOHirmx7P1uF3uL1hFCSed6zTuA3OjJh1otQBCU4p-kWw9yHNWII8MoI5mycRipb-1jUjhIcWq4W0Q462KBE5-_z6bWKUHBVh_xqtvsnR77iQJZR6kn"/>
+<div class="sticker-ribbon">Quinoa Bowl</div>
+</div>
+<button class="absolute top-4 right-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur p-2 rounded-full text-slate-600 dark:text-slate-400 hover:text-red-500 transition-colors z-30">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">favorite</span>
+</button>
+<div class="absolute bottom-4 left-4 flex gap-2 z-30">
+<span class="bg-primary text-white text-[10px] font-bold px-2 py-1 rounded-md uppercase">Must use soon</span>
+</div>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex gap-2 mb-3">
+<span class="px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-[10px] font-bold rounded uppercase">Healthy</span>
+<span class="px-2 py-1 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 text-[10px] font-bold rounded uppercase">Quick</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 leading-tight">Mediterranean Quinoa Bowl with Roasted Chickpeas</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-4">A refreshing and nutrient-dense bowl using that quinoa and lemon you bought at Whole Foods.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">20 mins</span>
+</div>
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+<span class="text-xs font-medium">340 kcal</span>
+</div>
+</div>
+<button class="text-primary font-bold text-sm hover:translate-x-1 transition-transform flex items-center gap-1">
+                                        Recipe <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recipe Card 2 -->
+<div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col">
+<div class="sticker-container">
+<div class="sticker-circle">
+<img class="sticker-img" data-alt="Illustration of a grilled salmon dish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKVq1Zeb2SFuTXQXFidUS1-I8W0Dx1_jFVc-rmWxznR3UOMcEkIpFsDitW3pKRagv8YXe41TKw9ZJMgsiCZXkg9ziSObsP-DO00zaxW80afU4FFN9L7QHwUbnI1cQwpg_65DmmjOOn7VgRYz5Ih2Erd3acmr3ia95FuLgudiaUvXqM8LvsR4uWKyah8dJzoItAf40_Jk3GRg-w5W9pLZ9CeYM4AXbZwSgYXectaQu83UB-Vh24sJcfoCizqc8lfNWiESG68x-DE2NS"/>
+<div class="sticker-ribbon">Garlic Salmon</div>
+</div>
+<button class="absolute top-4 right-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur p-2 rounded-full text-slate-600 dark:text-slate-400 hover:text-red-500 transition-colors z-30">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">favorite</span>
+</button>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex gap-2 mb-3">
+<span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-[10px] font-bold rounded uppercase">High Protein</span>
+<span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 text-[10px] font-bold rounded uppercase">Low Carb</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 leading-tight">Lemon Garlic Butter Salmon &amp; Asparagus</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-4">The perfect gourmet dinner using the fresh Atlantic Salmon and organic asparagus from your Safeway trip.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">15 mins</span>
+</div>
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+<span class="text-xs font-medium">420 kcal</span>
+</div>
+</div>
+<button class="text-primary font-bold text-sm hover:translate-x-1 transition-transform flex items-center gap-1">
+                                        Recipe <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Recipe Card 3 -->
+<div class="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-xl transition-all flex flex-col">
+<div class="sticker-container">
+<div class="sticker-circle">
+<img class="sticker-img" data-alt="Illustration of a bowl of pasta" src="https://lh3.googleusercontent.com/aida-public/AB6AXuApUwVxv7VBY56SH6SUwOTCvxbEGV2GDLZzP21bD1GQBbi85gVBdoSRURS-NkFgliLIs6_Oq3xtoRSVj-F7dnnkOJzm3AxZdyQaQyT_Yl0mr8Vj5QcycAM4iKe77XKlnGfRaD8PPrVaKVcUekuf59wWUCzAcusIvP_e-a74D_pPZcJjIQkCyGzbbTTuDDkyqZ-R7ZE-D6LuEJtIYQmWlva5SaeQZSWCqZXF31zQZYWZP9KnmG-lixndXzPBS3BOyFYBmEjT9DfQTRBS"/>
+<div class="sticker-ribbon">Pesto Pasta</div>
+</div>
+<button class="absolute top-4 right-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur p-2 rounded-full text-slate-600 dark:text-slate-400 hover:text-red-500 transition-colors z-30">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0">favorite</span>
+</button>
+</div>
+<div class="p-6 flex-1 flex flex-col">
+<div class="flex gap-2 mb-3">
+<span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-[10px] font-bold rounded uppercase">Vegetarian</span>
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold rounded uppercase">Budget Friendly</span>
+</div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 leading-tight">One-Pot Creamy Pesto Pasta</h3>
+<p class="text-slate-500 dark:text-slate-400 text-sm line-clamp-2 mb-4">Maximize those pantry staples with this incredibly simple and comforting pasta dish.</p>
+<div class="mt-auto flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="text-xs font-medium">12 mins</span>
+</div>
+<div class="flex items-center gap-1 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-sm">local_fire_department</span>
+<span class="text-xs font-medium">510 kcal</span>
+</div>
+</div>
+<button class="text-primary font-bold text-sm hover:translate-x-1 transition-transform flex items-center gap-1">
+                                        Recipe <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews Section -->
+<section class="mb-12">
+<div class="mb-8">
+<h2 class="text-2xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">forum</span>
+                            Community Reviews
+                        </h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Join thousands of home cooks turning receipts into reality.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Review 1 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-1 text-primary mb-4">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm italic mb-6 leading-relaxed">
+                            "The scanning feature is incredibly accurate. I used to throw away receipts, now I turn them into my weekly meal plan!"
+                        </p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Reviewer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCDbGLykjzx3kby99YbdVEaXi-yNsI8drLR5xE1qGy4QvellssF21Z8zed8Uyvyn-o5ABI-nuIS0ot5AqCcPjIeOOkq4gDLs1mnmyJC5XILWwa0b0Hwe7y1sJF4-cqnoJcq1DuxACo_-JwoloTT1oqhe6YJTiZKB5jNH8VipBdZxcYAQRtedC1EUATtpCauZAAIvsiIodhG9S3oQxNDtTV5_8KDvq3unnf24FVmC8ujEFuKyM91r6JfYpRaqvOSN49NHRUO8YZw2Ro"/>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-slate-100">Sarah Jenkins</h4>
+<p class="text-xs text-slate-500">Home Cook</p>
+</div>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-1 text-primary mb-4">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm italic mb-6 leading-relaxed">
+                            "Reducing food waste has never been easier. The AI suggestions for using ingredients about to expire are a lifesaver."
+                        </p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Reviewer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARwPNPLnmR-2-6_2Rskgox_yMMIHpen3iMW0jg6G5SYzPNzeCdk1fS-4ZYPCqPpWWJnFQDR37Hen42jmYz7UCJlbvRjVCE5hq0O_2on5-UR7VVNXnZGPJsuvE6emNaFGqGHK--gs2yXofRY7exFt_0vRgB48LCqeNOXtvdmDeD1fszX-kF-hzGNAzlAQBSDmvnLWC3P-betIsUMi0oVjqc5k9BC-5iWvrALQFnSLbsM4sSiafqXW6G8Zfltrzg6DZjPJoE6_JLcuwm"/>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-slate-100">Michael Chen</h4>
+<p class="text-xs text-slate-500">Student</p>
+</div>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-100 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center gap-1 text-primary mb-4">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1">star</span>
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 0">star</span>
+</div>
+<p class="text-slate-600 dark:text-slate-400 text-sm italic mb-6 leading-relaxed">
+                            "I love how it organizes my pantry automatically. I've saved at least $50 a month on groceries just by using what I have."
+                        </p>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Reviewer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaBBjBkjogzslzs0Qbwvyu5-KL8Lzfu7Pm6kOOCBSHiR-nhGka31vJWB1VR__QMrlOhz7SKep5OXeEDlKB8jbSf9k_YBbiDlAVQ1yhcc_BRoeHAd0VC2lRIxlDYp5grC_ePaez4_0EmyIe5m1HQqBrCbFyFy0nxdwDLdkIjH3jpJWoUkEUxIXGWGDGJHJzegey-rxO6KQFu6w5f6VPdrMtI7kVpDoOLej2qa0F2CW_Ss8Uo6IR5SKI39KBSIGLAAgVXnlhxvBnFI4w"/>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-slate-100">Emily Rodriguez</h4>
+<p class="text-xs text-slate-500">Working Parent</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-100 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-12 px-6 lg:px-20 mt-12">
+<div class="max-w-[1440px] mx-auto grid grid-cols-1 md:col-span-1 md:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 text-primary mb-6">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1">receipt_long</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-lg font-black tracking-tight">ReceiptToMeal</h2>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                            Sustainable cooking made easy. We help you reduce food waste and save money by suggesting recipes based on what you already bought.
+                        </p>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-slate-900 dark:text-slate-100">Product</h4>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">How it works</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pricing</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Mobile App</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pantry Tracking</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-slate-900 dark:text-slate-100">Community</h4>
+<ul class="space-y-4 text-sm text-slate-500 dark:text-slate-400">
+<li><a class="hover:text-primary transition-colors" href="#">Blog</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Recipes Share</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Partners</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-slate-900 dark:text-slate-100">Stay Updated</h4>
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-4">Get seasonal recipes delivered to your inbox.</p>
+<div class="flex gap-2">
+<input class="flex-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:ring-1 focus:ring-primary" placeholder="Your email" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg hover:opacity-90">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto pt-12 mt-12 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 uppercase tracking-widest font-bold">
+<p>© 2024 ReceiptToMeal. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Create and inject modal for scanning
+        const modalHtml = `
+        <div id="scan-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm">
+            <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl w-full max-w-md shadow-2xl transform scale-95 opacity-0 transition-all duration-300">
+                <h3 class="text-2xl font-black mb-4 text-slate-900 dark:text-white" id="modal-title">Scanning Receipt...</h3>
+                <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-4 mb-6 overflow-hidden relative">
+                    <div id="scan-progress" class="bg-primary h-full rounded-full w-0 transition-all duration-300"></div>
+                </div>
+                <p id="modal-desc" class="text-slate-500 mb-6">Analyzing items and finding pantry matches...</p>
+                <button id="close-modal" class="w-full bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 dark:text-white font-bold py-3 rounded-xl hidden transition-colors">Close</button>
+            </div>
+        </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        
+        const modal = document.getElementById('scan-modal');
+        const modalInner = modal.querySelector('div');
+        const progressBar = document.getElementById('scan-progress');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const closeBtn = document.getElementById('close-modal');
+
+        // Find Scan Receipt button
+        const buttons = document.querySelectorAll('button');
+        let scanBtn;
+        for(const btn of buttons) {
+            if(btn.textContent.includes('Scan Receipt')) {
+                scanBtn = btn;
+                break;
+            }
+        }
+
+        if(scanBtn) {
+            scanBtn.addEventListener('click', () => {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                
+                // Animate in
+                setTimeout(() => {
+                    modalInner.classList.remove('scale-95', 'opacity-0');
+                    modalInner.classList.add('scale-100', 'opacity-100');
+                }, 10);
+
+                // Reset state
+                progressBar.style.width = '0%';
+                modalTitle.textContent = 'Scanning Receipt...';
+                modalDesc.textContent = 'Analyzing items and finding pantry matches...';
+                closeBtn.classList.add('hidden');
+
+                // Simulate progress
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += Math.random() * 25;
+                    if(progress > 100) progress = 100;
+                    progressBar.style.width = `${progress}%`;
+                    
+                    if(progress === 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            modalTitle.textContent = 'Success!';
+                            modalTitle.classList.add('text-green-500');
+                            modalDesc.textContent = 'Found 14 new items. Your pantry has been updated!';
+                            progressBar.classList.remove('bg-primary');
+                            progressBar.classList.add('bg-green-500');
+                            closeBtn.classList.remove('hidden');
+                        }, 400);
+                    }
+                }, 500);
+            });
+        }
+
+        closeBtn.addEventListener('click', () => {
+            modalInner.classList.remove('scale-100', 'opacity-100');
+            modalInner.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                modalTitle.classList.remove('text-green-500');
+                progressBar.classList.remove('bg-green-500');
+                progressBar.classList.add('bg-primary');
+            }, 300);
+        });
+
+        // 2. Add interactions to recipe cards
+        const recipeCards = document.querySelectorAll('.grid > div.bg-white.dark\\:bg-slate-900.rounded-3xl');
+        recipeCards.forEach(card => {
+            // Check if it's actually a recipe card (has a title and image)
+            if(card.querySelector('h3') && card.querySelector('img')) {
+                card.style.cursor = 'pointer';
+                card.addEventListener('click', (e) => {
+                    if(e.target.closest('button')) return; // ignore button clicks inside card
+                    const title = card.querySelector('h3').textContent;
+                    alert('Opening recipe details for: ' + title);
+                });
+            }
+        });
+
+        // 3. Heart button toggle
+        buttons.forEach(btn => {
+            const icon = btn.querySelector('.material-symbols-outlined');
+            if (icon && icon.textContent.trim() === 'favorite') {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (icon.style.fontVariationSettings.includes('0')) {
+                        icon.style.fontVariationSettings = "'FILL' 1";
+                        btn.classList.add('text-red-500');
+                    } else {
+                        icon.style.fontVariationSettings = "'FILL' 0";
+                        btn.classList.remove('text-red-500');
+                    }
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
